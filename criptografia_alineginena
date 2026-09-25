@@ -86,71 +86,7 @@ void desloc_let(char *s, int n){
         else if (*s + n > 'z'){ //Para quaisquer numeros minusculos que deslocados n posições, ultrapassam z e recomeçam o ciclo.
             *s = ((*s + n) + ('a'-1)) - 'z';
         }
-        else if((*s + n < 'Z') && ((*s >= 'A') && (*s <= 'Z'))){ //Para quaisquer numeros maiusculos que deslocados #include <stdio.h>
-
-void inver_str(char *pont){
-    int i = 0, j = 0;
-    char temp;
-
-    while(pont[i] != '\0'){
-        i++;
-    }
-    i--;
-    for(j=0; j<i; j++){
-        temp = pont[j]; //Guarda o primeiro digito da string.
-        pont[j] = pont[i]; //Troca o primeiro pelo ultimo digito da string.
-        pont[i] = temp; //Troca o ultimo pelo primeiro digito da string.
-        i--;
-    }
-
-void desloc_let(char *s, int n){
-
-    while(*s != '\0'){
-
-        if((*s + n < 'z') && ((*s >= 'a') && (*s <= 'z'))){ //Para quaisquer numeros minusculos que deslocados n posições, não ultrapassam z.
-            *s += n;
-        }
-        else if (*s + n > 'z'){ //Para quaisquer numeros minusculos que deslocados n posições, ultrapassam z e recomeçam o ciclo.
-            *s = ((*s + n) + ('a'-1)) - 'z';
-        }
         else if((*s + n < 'Z') && ((*s >= 'A') && (*s <= 'Z'))){ //Para quaisquer numeros maiusculos que deslocados n posições, não ultrapassam z.
-            *s += n;
-        }
-        else if (*s + n > 'Z'){ ////Para quaisquer numeros maiusculos que deslocados n posições, ultrapassam z e recomeçam o ciclo.
-            *s = ((*s + n) + ('A'-1)) - 'Z';
-        }
-        s++;
-    }
-    
-
-}
-
-void inverterCaixa(char *s)
-{
-    if (s == NULL)
-        return;
-
-    for (int i = 0; s[i] != '\0'; i++)
-    {
-        // Se for uma letra maiúscula
-        if (s[i] >= 'A' && s[i] <= 'Z')
-        {
-            s[i] = s[i] + 32;
-            // Converte para minúscula
-        }
-        // Se for uma letra minúscula
-        else if (s[i] >= 'a' && s[i] <= 'z')
-        {
-            s[i] = s[i] - 32;
-            // Converte para maiúscula
-        }
-    }
-}
-
-
-void trocasMetade(char *s){
-    int tam=0;
-n posições, não ultrapassam z.
             *s += n;
         }
         else if (*s + n > 'Z'){ ////Para quaisquer numeros maiusculos que deslocados n posições, ultrapassam z e recomeçam o ciclo.
