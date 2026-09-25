@@ -37,6 +37,28 @@ void desloc_let(char *s, int n){
 
 }
 
+void inverterCaixa(char *s)
+{
+    if (s == NULL)
+        return;
+
+    for (int i = 0; s[i] != '\0'; i++)
+    {
+        // Se for uma letra maiúscula
+        if (s[i] >= 'A' && s[i] <= 'Z')
+        {
+            s[i] = s[i] + 32;
+            // Converte para minúscula
+        }
+        // Se for uma letra minúscula
+        else if (s[i] >= 'a' && s[i] <= 'z')
+        {
+            s[i] = s[i] - 32;
+            // Converte para maiúscula
+        }
+    }
+}
+
 #define INVERTER 1
 #define DESLOCAR 2
 #define TROCAP 3
