@@ -24,23 +24,31 @@ else if (*s
 
 }
 
-int main()
-{
-    int escolha;
+#define INVERTER 1
+#define DESLOCAR 2
+#define TROCAP 3
+#define INVMAIMIM 4
+#define ROTACMSG 5
+#define TROCAMETADE 6
 
-    
-    while(scanf("%d", &escolha) == "1" && escolhar!=0 && escolhar<7)
-    {
+
+int main(){
+
+    int escolha;
+    do{
+    printf("==========BEM VINDO A CRYPTOGRAFIA ALIGENIGENA==========\n");
+    printf("* `1` - Inverter mensagem\n");
+    printf("* `2` - Deslocar caracteres\n");
+    printf("* `3` - Trocar pares e ímpares\n");
+    printf("* `4` - Inverter maiúsculas/minúsculas\n");
+    printf("* `5` - Rotacionar mensagem\n");
+    printf("* `6` - Trocar metades\n");
+    printf("* `0` - Finalizar protocolo\n");
+
         
-    }
-/** `1` - Inverter mensagem
-* `2` - Deslocar caracteres (recebe um número inteiro `n` a seguir)
-* `3` - Trocar pares e ímpares
-* `4` - Inverter maiúsculas/minúsculas
-* `5` - Rotacionar mensagem (recebe um número inteiro `n` a seguir)
-* `6` - Trocar metades
-* `0` - Finalizar protocolo*/
-        return 0;
+
+    }while(scanf("%d",&escolha)==1 && escolha != 0);
+    return 0;
 }
 
 
