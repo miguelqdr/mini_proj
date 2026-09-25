@@ -16,10 +16,23 @@ void inver_str(char *pont){
     }
 
 void desloc_let(char *s, int n){
-if((*s > 'a' && *s < 'z') || (*s > 'A' && *s < 'Z')){
-    *s += 1;
+
+while(*s != '\0'){
+
+    if((*s + n <= 'z') && ((*s >= 'a') || (*s <= 'z'))){
+        *s += n;
+    }
+    else if (*s + n > 'z'){
+        *s = ((*s + n) - 'z') + 'a';
+    }
+    if((*s + n <= 'Z') && ((*s >= 'A') || (*s <= 'Z'))){
+        *s += n;
+    }
+    else if (*s + n > 'Z'){
+        *s = ((*s + n) - 'Z') + 'A';
+    }
+    s++;
 }
-else if (*s 
     
 
 }
