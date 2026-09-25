@@ -1,0 +1,38 @@
+#include <stdio.h>
+
+void inver_str(char *pont){
+    int i = 0, j = 0;
+    char temp;
+
+    while(pont[i] != '\0'){
+        i++;
+    }
+    i--;
+    for(j=0; j<i; j++){
+        temp = pont[j];
+        pont[j] = pont[i];
+        pont[i] = temp;
+        i--;
+    }
+    
+
+}
+
+int main()
+{
+    int escolha;
+
+    scanf("%d", &escolha);
+    while(escolha > 0 || escolha < 7)
+    {
+        
+    }
+/** `1` - Inverter mensagem
+* `2` - Deslocar caracteres (recebe um número inteiro `n` a seguir)
+* `3` - Trocar pares e ímpares
+* `4` - Inverter maiúsculas/minúsculas
+* `5` - Rotacionar mensagem (recebe um número inteiro `n` a seguir)
+* `6` - Trocar metades
+* `0` - Finalizar protocolo*/
+        return 0;
+}
