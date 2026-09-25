@@ -59,6 +59,46 @@ void inverterCaixa(char *s)
     }
 }
 
+
+void trocasMetade(char *s){
+    int tam=0;
+    int j,i;
+    char str[100000];
+    while(*s!='\0'){
+        tam++;
+        str[i]= *s;
+        i++;
+        s++;
+    }
+    for(j=0;j<tam;j++) s--;
+    
+    if(tam%2==0){
+        for(int i=tam/2;i<tam;i++){
+            *s=str[i];
+            s++;
+        }
+         for(i=0;i<tam/2;i++){
+            *s=str[i];
+            s++;
+        }
+
+    }
+    else{
+        for(i=(tam/2)+1;i<tam;i++){
+            *s=str[i];
+            if(i==(tam)-1) s+=2;
+            else s++;
+        }
+         for(i=0;i<tam/2;i++){
+            *s=str[i];
+            s++;
+        }
+
+    }
+
+
+}
+
 #define INVERTER 1
 #define DESLOCAR 2
 #define TROCAP 3
