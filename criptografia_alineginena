@@ -1,5 +1,93 @@
 #include <stdio.h>
 
+void inver_str(char *pont);
+void desloc_let(char *s, int n);
+void inverterCaixa(char *s);
+void trocasMetade(char *s);
+
+#define INVERTER 1
+#define DESLOCAR 2
+#define TROCAP 3
+#define INVMAIMIM 4
+#define ROTACMSG 5
+#define TROCAMETADE 6
+
+
+int main(){
+
+    
+
+    int escolha;
+    do{
+    printf("==========BEM VINDO A CRYPTOGRAFIA ALIGENIGENA==========\n");
+    printf("* `1` - Inverter mensagem\n");
+    printf("* `2` - Deslocar caracteres\n");
+    printf("* `3` - Trocar pares e ímpares\n");
+    printf("* `4` - Inverter maiúsculas/minúsculas\n");
+    printf("* `5` - Rotacionar mensagem\n");
+    printf("* `6` - Trocar metades\n");
+    printf("* `0` - Finalizar protocolo\n");
+    char string[67];
+    int numero;
+    switch (escolha)
+    {
+    case INVERTER:
+        inver_str(string);
+        break;
+    
+    case DESLOCAR:
+        desloc_let(string,numero);
+        break;
+
+    case TROCAP:
+
+        break;
+
+    case INVMAIMIM:
+        inverterCaixa(string);
+        break;
+
+    case ROTACMSG:
+
+        break;
+    
+    case TROCAMETADE:
+        trocasMetade(string);
+        break;
+    }
+    
+
+    }while(scanf("%d",&escolha)==1 && escolha != 0);
+    return 0;
+}
+void inver_str(char *pont){
+    int i = 0, j = 0;
+    char temp;
+
+    while(pont[i] != '\0'){
+        i++;
+    }
+    i--;
+    for(j=0; j<i; j++){
+        temp = pont[j]; //Guarda o primeiro digito da string.
+        pont[j] = pont[i]; //Troca o primeiro pelo ultimo digito da string.
+        pont[i] = temp; //Troca o ultimo pelo primeiro digito da string.
+        i--;
+    }
+}
+
+void desloc_let(char *s, int n){
+
+    while(*s != '\0'){
+
+        if((*s + n < 'z') && ((*s >= 'a') && (*s <= 'z'))){ //Para quaisquer numeros minusculos que deslocados n posições, não ultrapassam z.
+            *s += n;
+        }
+        else if (*s + n > 'z'){ //Para quaisquer numeros minusculos que deslocados n posições, ultrapassam z e recomeçam o ciclo.
+            *s = ((*s + n) + ('a'-1)) - 'z';
+        }
+        else if((*s + n < 'Z') && ((*s >= 'A') && (*s <= 'Z'))){ //Para quaisquer numeros maiusculos que deslocados #include <stdio.h>
+
 void inver_str(char *pont){
     int i = 0, j = 0;
     char temp;
@@ -26,6 +114,43 @@ void desloc_let(char *s, int n){
             *s = ((*s + n) + ('a'-1)) - 'z';
         }
         else if((*s + n < 'Z') && ((*s >= 'A') && (*s <= 'Z'))){ //Para quaisquer numeros maiusculos que deslocados n posições, não ultrapassam z.
+            *s += n;
+        }
+        else if (*s + n > 'Z'){ ////Para quaisquer numeros maiusculos que deslocados n posições, ultrapassam z e recomeçam o ciclo.
+            *s = ((*s + n) + ('A'-1)) - 'Z';
+        }
+        s++;
+    }
+    
+
+}
+
+void inverterCaixa(char *s)
+{
+    if (s == NULL)
+        return;
+
+    for (int i = 0; s[i] != '\0'; i++)
+    {
+        // Se for uma letra maiúscula
+        if (s[i] >= 'A' && s[i] <= 'Z')
+        {
+            s[i] = s[i] + 32;
+            // Converte para minúscula
+        }
+        // Se for uma letra minúscula
+        else if (s[i] >= 'a' && s[i] <= 'z')
+        {
+            s[i] = s[i] - 32;
+            // Converte para maiúscula
+        }
+    }
+}
+
+
+void trocasMetade(char *s){
+    int tam=0;
+n posições, não ultrapassam z.
             *s += n;
         }
         else if (*s + n > 'Z'){ ////Para quaisquer numeros maiusculos que deslocados n posições, ultrapassam z e recomeçam o ciclo.
@@ -98,34 +223,6 @@ void trocasMetade(char *s){
 
 
 }
-
-#define INVERTER 1
-#define DESLOCAR 2
-#define TROCAP 3
-#define INVMAIMIM 4
-#define ROTACMSG 5
-#define TROCAMETADE 6
-
-
-int main(){
-
-    int escolha;
-    do{
-    printf("==========BEM VINDO A CRYPTOGRAFIA ALIGENIGENA==========\n");
-    printf("* `1` - Inverter mensagem\n");
-    printf("* `2` - Deslocar caracteres\n");
-    printf("* `3` - Trocar pares e ímpares\n");
-    printf("* `4` - Inverter maiúsculas/minúsculas\n");
-    printf("* `5` - Rotacionar mensagem\n");
-    printf("* `6` - Trocar metades\n");
-    printf("* `0` - Finalizar protocolo\n");
-
-        
-
-    }while(scanf("%d",&escolha)==1 && escolha != 0);
-    return 0;
-}
-
 
 /*### Operações a serem implementadas:
 
