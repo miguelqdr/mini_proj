@@ -9,9 +9,9 @@ void inver_str(char *pont){
     }
     i--;
     for(j=0; j<i; j++){
-        temp = pont[j];
-        pont[j] = pont[i];
-        pont[i] = temp;
+        temp = pont[j]; //Guarda o primeiro digito da string.
+        pont[j] = pont[i]; //Troca o primeiro pelo ultimo digito da string.
+        pont[i] = temp; //Troca o ultimo pelo primeiro digito da string.
         i--;
     }
 
@@ -19,16 +19,16 @@ void desloc_let(char *s, int n){
 
     while(*s != '\0'){
 
-        if((*s + n < 'z') && ((*s >= 'a') && (*s <= 'z'))){
+        if((*s + n < 'z') && ((*s >= 'a') && (*s <= 'z'))){ //Para quaisquer numeros minusculos que deslocados n posições, não ultrapassam z.
             *s += n;
         }
-        else if (*s + n > 'z'){
+        else if (*s + n > 'z'){ //Para quaisquer numeros minusculos que deslocados n posições, ultrapassam z e recomeçam o ciclo.
             *s = ((*s + n) + ('a'-1)) - 'z';
         }
-        else if((*s + n < 'Z') && ((*s >= 'A') && (*s <= 'Z'))){
+        else if((*s + n < 'Z') && ((*s >= 'A') && (*s <= 'Z'))){ //Para quaisquer numeros maiusculos que deslocados n posições, não ultrapassam z.
             *s += n;
         }
-        else if (*s + n > 'Z'){
+        else if (*s + n > 'Z'){ ////Para quaisquer numeros maiusculos que deslocados n posições, ultrapassam z e recomeçam o ciclo.
             *s = ((*s + n) + ('A'-1)) - 'Z';
         }
         s++;
