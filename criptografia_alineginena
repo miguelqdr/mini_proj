@@ -80,22 +80,26 @@ void desloc_let(char *s, int n){
 
     while(*s != '\0'){
 
-        if((*s + n < 'z') && ((*s >= 'a') && (*s <= 'z'))){ //Para quaisquer numeros minusculos que deslocados n posições, não ultrapassam z.
+        if((*s + n <= 'z') && ((*s >= 'a') && (*s <= 'z'))){ //Para quaisquer letras minusculas que deslocadas n posições, não ultrapassam z.
             *s += n;
         }
-        else if (*s + n > 'z'){ //Para quaisquer numeros minusculos que deslocados n posições, ultrapassam z e recomeçam o ciclo.
+        else if (*s + n > 'z'){ //Para quaisquer letras minusculas que deslocadas n posições, ultrapassam z e recomeçam o ciclo.
             *s = ((*s + n) + ('a'-1)) - 'z';
         }
-        else if((*s + n < 'Z') && ((*s >= 'A') && (*s <= 'Z'))){ //Para quaisquer numeros maiusculos que deslocados n posições, não ultrapassam z.
+        else if((*s + n <= 'Z') && ((*s >= 'A') && (*s <= 'Z'))){ //Para quaisquer letras maiusculas que deslocadas n posições, não ultrapassam z.
             *s += n;
         }
-        else if (*s + n > 'Z'){ ////Para quaisquer numeros maiusculos que deslocados n posições, ultrapassam z e recomeçam o ciclo.
+        else if (*s + n > 'Z'){ //Para quaisquer numeros maiusculos que deslocados n posições, ultrapassam z e recomeçam o ciclo.
             *s = ((*s + n) + ('A'-1)) - 'Z';
+        }
+        else if ((*s + n <= '9') && ((*s>= '1') && (*s <= '9'))){ //Para quaisquer numeros que deslocados n posições, não entram na casa da dezena
+            *s += n;
+        }
+        else if (*s + n > '9'){ //Para quaisquer numeros que deslocados n posições, entram na casa da dezena e recomeçam o ciclo.
+            *s = ((*s + n) + ('1'-1)) - '9';
         }
         s++;
     }
-    
-
 }
 
 void inverterCaixa(char *s)
