@@ -124,6 +124,30 @@ void inverterCaixa(char *s)
     }
 }
 
+void rotac_str(char *s, int n){ 
+   //Tá errado mas eu sinto q dá pra chegar em algum lugar
+    int tam = 0, i = 0, j;
+    char temp;
+    while(s[tam] != '\0'){
+        tam++;
+    }
+    for(i=0; i<=tam; i++){
+        j = i+n;
+        if(i + n <= tam){
+            temp = s[i];
+            s[i] = s[j];
+            s[j] = temp;
+            k--;
+        }
+        else if(i + n > tam){
+            temp = s[i];
+            s[i] = s[(j)-tam];
+            s[(j)-tam] = temp;
+            k--;
+        }
+    }
+
+}
 
 void trocasMetade(char *s){
     int tam=0;
