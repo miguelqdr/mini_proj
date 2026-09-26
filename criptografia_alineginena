@@ -125,28 +125,17 @@ void inverterCaixa(char *s)
 }
 
 void rotac_str(char *s, int n){ 
-   //Tá errado mas eu sinto q dá pra chegar em algum lugar
     int tam = 0, i = 0, j;
     char temp;
-    while(s[tam] != '\0'){
-        tam++;
-    }
-    for(i=0; i<=tam; i++){
-        j = i+n;
-        if(i + n <= tam){
-            temp = s[i];
-            s[i] = s[j];
-            s[j] = temp;
-            k--;
-        }
-        else if(i + n > tam){
-            temp = s[i];
-            s[i] = s[(j)-tam];
-            s[(j)-tam] = temp;
-            k--;
-        }
-    }
+    while(s[tam] != '\0') tam++; //Loop para descobrir o tamanho da string
+    n = n % tam; //Desconsidera voltas completas (Ex: 8 % 6 = 2 => 1 volta completa + 2 passos)
+    if(n < 0) n += tam; //Tamanho da string = Passos p/direita + Passos p/esquerda
 
+    for(j=0; j<n; j++){ //Repete 1 passo para a direita que o proximo loop fará, n vezes.
+        temp = s[tam-1]; //Salva a ultima letra da string que será sobrescrita
+        for(i=tam-1; i>0; i--) s[i] = s[i-1]; //Loop que fará todos os elementos da escrita avançarem 1 passo a direita
+        s[0] = temp; //Pega a ultima letra da string salva e a coloca na primeira que foi para s[1]
+    }
 }
 
 void trocasMetade(char *s){
