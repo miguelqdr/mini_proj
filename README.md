@@ -2,9 +2,9 @@
 
 **Identificação:**
 Integrantes do grupo:
--Miguel Qualhato Dias Rocha
--Gabriel de Melo Araújo 
--Arthur Fellipe Oliveira Faria
+* Miguel Qualhato Dias Rocha
+* Gabriel de Melo Araújo 
+* Arthur Fellipe Oliveira Faria
 
 **Instruções de compilação e execução:**
 
