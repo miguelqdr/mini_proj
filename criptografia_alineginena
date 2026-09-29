@@ -129,38 +129,24 @@ void inver_str(char *pont){
     }
 
 //Troca os caracteres de posições vizinhas da string:
-void trocarParesImpares(char *s){
-    int i=0;
-    char str[100000], straux[100000];
-    while(*s!= '\0'){
-        str[i] = *s;
-        i++;
-        s++;
-    }
-    int tam = i;
-    for(i = 0;i<tam;i++) s--; 
-    if(tam%2 == 0){ 
-        //sempre que percorri e permutei vetores com i+n tive de corrigir mtos problemas de segmentacao, vou tentar com i-n, assim sempre avanco sem acessar memoria invalida
-        for(i = 1; i<tam;i+=2) straux[i-1] = str[i]; //passa as letras em posicoes impares para posicoes pares    
-        for(i = 0; i<tam;i+=2) straux[i+1] = str[i]; //passa as letras em posicoes pares para posicoes impares
-            
-            i = 0;
-            while(*s != '\0'){
-                *s = straux[i];
-                i++;
-                s++;
-            }
-        }            //0 1 2 3 4
-    else{   //ABCDE -- B A D C 
-        for (i = 1; i < tam;i+=2) straux[i-1] = str[i];
-        for (i = 0; i < tam-1;i+=2) straux[i+1] = str[i];
-        straux[tam-1] = str[tam-1];
-        //ABCDE -- B A D C E
-        int i = 0;
-         while(*s!='\0'){
-            *s = straux[i];
-            i++;
-            s++;
+void inverterCaixa(char *s)
+{
+    if (s == NULL)
+        return;
+
+    for (int i = 0; s[i] != '\0'; i++)
+    {
+        // Se for uma letra maiúscula
+        if (s[i] >= 'A' && s[i] <= 'Z')
+        {
+            s[i] = s[i] + 32;
+            // Converte para minúscula
+        }
+        // Se for uma letra minúscula
+        else if (s[i] >= 'a' && s[i] <= 'z')
+        {
+            s[i] = s[i] - 32;
+            // Converte para maiúscula
         }
     }
 }
