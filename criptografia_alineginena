@@ -96,34 +96,37 @@ void inver_str(char *pont){
    * Letras maiúsculas devem continuar maiúsculas e letras minúsculas devem continuar minúsculas.
    * Caracteres que não sejam letras ou números não devem ser alterados.*/
     void desloc_let(char *s, int n){
+        int n_let;
+        int n_num;
+        n_let = n % 26;
+        n_num = n % 10;
 
         while(*s != '\0'){
 
-            if(((*s + n <= 'z') && (*s + n >= 'a')) && ((*s >= 'a') && (*s <= 'z'))){ //Para quaisquer letras minusculas que deslocadas n posições, não ultrapassam z.
-                *s += n;
+            if(((*s + n_let <= 'z') && (*s + n_let >= 'a')) && ((*s >= 'a') && (*s <= 'z'))){ //Para quaisquer letras minusculas que deslocadas n posições, não ultrapassam z.
+                *s += n_let;
             }
-            else if (((*s + n > 'z') || (*s + n < 'a')) && ((*s >= 'a') && (*s <= 'z'))){ //Para quaisquer letras minusculas que deslocadas n posições, ultrapassam z e recomeçam o ciclo.
-                if(*s+n < 'a') *s = (*s + n) + 26;
-                else *s = ((*s + n) + ('a'-1)) - 'z';
+            else if (((*s + n_let > 'z') || (*s + n_let < 'a')) && ((*s >= 'a') && (*s <= 'z'))){ //Para quaisquer letras minusculas que deslocadas n posições, ultrapassam z e recomeçam o ciclo.
+                if(*s+n_let < 'a') *s = (*s + n_let) + 26;
+                else *s = ((*s + n_let) + ('a'-1)) - 'z';
             }
-            else if(((*s + n <= 'Z') && (*s + n >= 'A')) && ((*s >= 'A') && (*s <= 'Z'))){ //Para quaisquer letras maiusculas que deslocadas n posições, não ultrapassam z.
-                *s += n;
+            else if(((*s + n_let <= 'Z') && (*s + n_let >= 'A')) && ((*s >= 'A') && (*s <= 'Z'))){ //Para quaisquer letras maiusculas que deslocadas n posições, não ultrapassam z.
+                *s += n_let;
             }
-            else if (((*s + n > 'Z') || (*s + n < 'A')) && ((*s >= 'A') && (*s <= 'Z'))){ //Para quaisquer numeros maiusculos que deslocados n posições, ultrapassam z e recomeçam o ciclo.
-                if(*s+n < 'A') *s = (*s + n) + 26;
-                else *s = ((*s + n) + ('A'-1)) - 'Z';
+            else if (((*s + n_let > 'Z') || (*s + n_let < 'A')) && ((*s >= 'A') && (*s <= 'Z'))){ //Para quaisquer numeros maiusculos que deslocados n posições, ultrapassam z e recomeçam o ciclo.
+                if(*s+n_let < 'A') *s = (*s + n_let) + 26;
+                else *s = ((*s + n_let) + ('A'-1)) - 'Z';
             }
-            else if (((*s + n <= '9') && (*s + n >= '0')) && ((*s>= '0') && (*s <= '9'))){ //Para quaisquer numeros que deslocados n posições, não entram na casa da dezena
-                *s += n;
+            else if (((*s + n_num <= '9') && (*s + n_num >= '0')) && ((*s>= '0') && (*s <= '9'))){ //Para quaisquer numeros que deslocados n posições, não entram na casa da dezena
+                *s += n_num;
             }
-            else if (((*s + n > '9') || (*s + n < '0')) && ((*s >= '0') && (*s <= '9'))){ //Para quaisquer numeros que deslocados n posições, entram na casa da dezena e recomeçam o ciclo.
-                if(*s+n < '0') *s = (*s + n) + 10;
-                else *s = ((*s + n) + ('0'-1)) - '9';
+            else if (((*s + n_num > '9') || (*s + n_num < '0')) && ((*s >= '0') && (*s <= '9'))){ //Para quaisquer numeros que deslocados n posições, entram na casa da dezena e recomeçam o ciclo.
+                if(*s+n_num < '0') *s = (*s + n_num) + 10;
+                else *s = ((*s + n_num) + ('0'-1)) - '9';
             }
             s++;
         }
     }
-
 
 //Troca os caracteres de posições vizinhas da string:
 void trocarParesImpares(char *s){
